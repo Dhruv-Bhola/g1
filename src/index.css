@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { @apply bg-bg text-ink font-display antialiased; letter-spacing: -0.01em; }
+h1, h2, h3 { letter-spacing: -0.03em; }
+
+@layer components {
+  .meta { @apply font-mono text-[11px] uppercase tracking-meta text-muted; }
+  .hairline { @apply border-line; border-width: 1px; }
+  .pill-sage { @apply rounded-full bg-sage px-6 py-3 text-sm font-semibold text-bg transition hover:bg-moss; }
+  .pill-outline { @apply rounded-full border border-moss px-4 py-2 text-sm text-sage transition hover:bg-hover; }
+}
+
+/* Marquee: paused/static when Motion is off (class toggled on <html>) */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
+html.motion-off .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
+
+html.motion-off .marquee-dup { display: none; }
+
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
